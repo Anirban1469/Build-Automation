@@ -1,0 +1,237 @@
+{
+	"extensions":
+	{
+		"recommendations":
+		[
+			"ms-vscode.powershell",
+			"pspester.pester-test"
+		]
+	},
+	"folders":
+	[
+		{
+			"path": "../Sources"
+		}
+	],
+	"launch":
+	{
+		"configurations":
+		[
+			{
+				"args":
+				[
+					"${command:SpecifyScriptArgs}"
+				],
+				"name": "Debug Current Script",
+				"request": "launch",
+				"script": "./${relativeFile}",
+				"type": "PowerShell"
+			}
+		],
+		"version": "0.2.0"
+	},
+	"settings":
+	{
+		"[json]":
+		{
+			"editor.codeActionsOnSave":
+			{
+				"source.fixAll": "never",
+				"source.organizeImports": "never"
+			},
+			"editor.defaultFormatter": null,
+			"editor.formatOnPaste": false,
+			"editor.formatOnSave": false,
+			"editor.formatOnType": false,
+
+			"files.insertFinalNewline": false,
+			"files.trimFinalNewlines": true,
+			"files.trimTrailingWhitespace": true
+		},
+		"[powershell]":
+		{
+			"debug.saveBeforeStart": "nonUntitledEditorsInActiveGroup",
+
+			"editor.semanticHighlighting.enabled": false,
+			"editor.wordSeparators": "`~!@#$%^&*()=+[{]}\\|;:'\",.<>/?"
+		},
+
+		"coverage-gutters.coverageBaseDir": "../..",
+		"coverage-gutters.showGutterCoverage": false,
+		"coverage-gutters.showLineCoverage": true,
+
+		"editor.insertSpaces": false,
+		"editor.tabSize": 4,
+		"editor.trimAutoWhitespace": true,
+		"editor.useTabStops": true,
+
+		"files.autoSave": "afterDelay",
+		"files.autoSaveDelay": 5000,
+		"files.encoding": "utf8",
+		"files.eol": "\r\n",
+		"files.exclude":
+		{
+			"**/*.lnk": true,
+			"**/*.log": true,
+			"**/*.xml": true,
+			"**/.*[!.ps1]": true,
+			"Test": true
+		},
+
+		"powershell.analyzeOpenDocumentsOnly": true,
+		"powershell.buttons.showPanelMovementButtons": true,
+		"powershell.buttons.showRunButtons": false,
+		"powershell.codeFolding.enable": true,
+		"powershell.codeFolding.showLastLine": true,
+		"powershell.codeFormatting.addWhitespaceAroundPipe": true,
+		"powershell.codeFormatting.alignPropertyValuePairs": true,
+		"powershell.codeFormatting.autoCorrectAliases": true,
+		"powershell.codeFormatting.avoidSemicolonsAsLineTerminators": true,
+		"powershell.codeFormatting.ignoreOneLineBlock": true,
+		"powershell.codeFormatting.newLineAfterCloseBrace": true,
+		"powershell.codeFormatting.newLineAfterOpenBrace": true,
+		"powershell.codeFormatting.openBraceOnSameLine": false,
+		"powershell.codeFormatting.pipelineIndentationStyle": "IncreaseIndentationAfterEveryPipeline",
+		"powershell.codeFormatting.preset": "Allman",
+		"powershell.codeFormatting.trimWhitespaceAroundPipe": true,
+		"powershell.codeFormatting.useConstantStrings": false,
+		"powershell.codeFormatting.useCorrectCasing": true,
+		"powershell.cwd": "Sources",
+		"powershell.integratedConsole.suppressStartupBanner": true,
+		"powershell.integratedConsole.useLegacyReadLine": false,
+		"powershell.scriptAnalysis.settingsPath": "../.vscode/ScriptAnalyzerSettings.psd1",
+
+		"terminal.integrated.shellIntegration.enabled": false,
+
+		"todo-tree.filtering.includeGlobs":
+		[
+			"**/*.ps1"
+		],
+		"todo-tree.general.tags":
+		[
+			"ACTION",
+			"ISSUE",
+			"NOTE",
+			"TEST",
+			"VULNERABILITY"
+		],
+		"todo-tree.highlights.customHighlight":
+		{
+			"ACTION":
+			{
+				"icon": "stopwatch",
+				"iconColour": "#00C0FF",
+				"foreground": "#00C0FF",
+				"gutterIcon": true,
+				"textDecoration": "dotted underline",
+				"type": "text-and-comment"
+			},
+			"ISSUE":
+			{
+				"icon": "shield-x",
+				"iconColour": "#FFC000",
+				"foreground": "#FFC000",
+				"gutterIcon": true,
+				"textDecoration": "dotted underline",
+				"type": "text-and-comment"
+			},
+			"NOTE":
+			{
+				"icon": "comment",
+				"iconColour": "#C0C0C0",
+				"foreground": "#C0C0C0",
+				"gutterIcon": true,
+				"textDecoration": "dotted underline",
+				"type": "text-and-comment"
+			},
+			"TEST":
+			{
+				"icon": "beaker",
+				"iconColour": "#C000C0",
+				"foreground": "#C000C0",
+				"gutterIcon": true,
+				"textDecoration": "dotted underline",
+				"type": "text-and-comment"
+			},
+			"VULNERABILITY":
+			{
+				"icon": "shield",
+				"iconColour": "#FF0000",
+				"foreground": "#FF0000",
+				"gutterIcon": true,
+				"textDecoration": "dotted underline",
+				"type": "text-and-comment"
+			}
+		},
+
+		"xml.fileAssociations":
+		[
+			{
+				"pattern": "**/*.Format.ps1xml",
+				"systemId": "https://raw.githubusercontent.com/PowerShell/PowerShell/master/src/Schemas/Format.xsd"
+			},
+			{
+				"pattern": "**/*.Types.ps1xml",
+				"systemId": "https://raw.githubusercontent.com/PowerShell/PowerShell/master/src/Schemas/Types.xsd"
+			}
+		]
+	},
+	"tasks":
+	{
+		"inputs":
+		[
+			{
+				"command": "workbench.action.openFolderSettingsFile",
+				"id": "OPENPROJECTSETTINGS",
+				"type": "command"
+			},
+			{
+				"command": "workbench.action.tasks.openWorkspaceFileTasks",
+				"id": "OPENWORKSPACETASKS",
+				"type": "command"
+			}
+		],
+		"tasks":
+		[
+			{
+				"command": "EXIT 0",
+				"group": "none",
+				"label": "Clear Problems",
+				"presentation":
+				{
+					"echo": false,
+					"reveal": "silent",
+					"showReuseMessage": false
+				},
+				"problemMatcher":
+				{
+					"owner": "powershell",
+					"pattern":
+					{
+						"file": 0,
+						"line": 0,
+						"message": 0,
+						"regexp": "",
+						"severity": 0
+					}
+				},
+				"type": "shell"
+			},
+			{
+				"command": "${input:OPENPROJECTSETTINGS}",
+				"group": "none",
+				"label": "Configure Project Settings",
+				"problemMatcher": [],
+				"type": "shell"
+			},
+			{
+				"command": "${input:OPENWORKSPACETASKS}",
+				"group": "none",
+				"label": "Configure Workspace Tasks",
+				"problemMatcher": [],
+				"type": "shell"
+			}
+		],
+		"version": "2.0.0"
+	}
+}
