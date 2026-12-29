@@ -2,6 +2,18 @@ Set-StrictMode		-Version	Latest
 
 Function Get-ScriptIdentifier
 {
+	<#
+	.Description
+	Gets the script identifier or delimeter as a fixed length string representation.
+
+	.Example
+	# Get script identifier.
+	$ScriptIdentifier = Get-ScriptIdentifier	-AllowedLength	6																	`
+												-ScriptName	"Script"
+
+	.Synopsis
+	Gets the script identifier or delimeter.
+	#>
 	Param
 	(
 		# ScriptName length ranges from a minimum of 1 character to the standard value of maximum UNIX path length, PATH_MAX.

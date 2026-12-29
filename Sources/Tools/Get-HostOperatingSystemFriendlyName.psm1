@@ -5,6 +5,19 @@ Set-StrictMode		-Version	Latest
 
 Function Get-HostMacOSFriendlyName
 {
+	<#
+	.Description
+	Gets the host macOS name followed by its version number, including the build number.
+
+	.Example
+	# Get the macOS’ friendly name as a string.
+	$HostMacOSFriendlyName = Get-HostMacOSFriendlyName
+
+	.Synopsis
+	Gets the host macOS name followed by its version number.
+	#>
+	Param()
+
 	$OperatingSystem		=	[System.Environment]::OSVersion
 	$OperatingSystemNames	=	ConvertFrom-Ini	-Path	"./OperatingSystemFriendlyNames.ini"
 
@@ -23,10 +36,10 @@ Function Get-HostOperatingSystemFriendlyName
 	Gets the host operating system’s friendly name as a string.
 	For Mac OS	:	The macOS name followed by its version number, including the build number, is displayed.
 
-	For Unix	:	The distribution name followed by it’s version number, including the code name, is displayed.
+	For Linux	:	The distribution name followed by its version number, including the code name, is displayed.
 					The information is fetched from the distribution specific os-release file.
 	
-	For Windows	:	The operating system name followed by it’s service pack, if present, is displayed.
+	For Windows	:	The operating system name followed by its service pack, if present, is displayed.
 
 	.Example
 	# Get the host operating system’s friendly name as a string.
@@ -63,6 +76,19 @@ Function Get-HostOperatingSystemFriendlyName
 
 Function Get-HostLinuxFriendlyName
 {
+	<#
+	.Description
+	Gets the host Linux distribution name followed by its version number, including the code name.
+
+	.Example
+	# Get the Linux’s friendly name as a string.
+	$HostLinuxOSFriendlyName = Get-HostLinuxFriendlyName
+
+	.Synopsis
+	Gets the host Linux distribution name followed by its version number.
+	#>
+	Param()
+
 	$Distribution	=	Get-Content		-Path		"/etc/*-release"																`
 					|	Select-String	-Pattern	"="																				`
 										-Raw																						`
@@ -75,6 +101,19 @@ Function Get-HostLinuxFriendlyName
 
 Function Get-HostWindowsFriendlyName
 {
+	<#
+	.Description
+	Gets the host Windows operating system name followed by its service pack, if present.
+
+	.Example
+	# Get the Windows OS’ friendly name as a string.
+	$HostWindowsOSFriendlyName = Get-HostWindowsFriendlyName
+
+	.Synopsis
+	Gets the host Windows operating system name followed by its service pack.
+	#>
+	Param()
+
 	$OperatingSystem = [System.Environment]::OSVersion
 
 	# PowerShell 2.0 on Windows Server 2003/XP does not contain the Get-CimInstance cmdlet.
@@ -91,11 +130,6 @@ Function Get-HostWindowsFriendlyName
 										-Property		Caption
 	}
 
-	# Add function in dll to check if a character can be written to the console given an encoding and a font.
-	# https://learn.microsoft.com/en-us/dotnet/api/system.windows.media.glyphtypeface
-	# https://stackoverflow.com/questions/5604855/how-to-determine-which-fonts-contain-a-specific-character
-	# https://stackoverflow.com/questions/6554536/is-it-possible-to-get-set-the-console-font-size
-	# Font.FromHFont/FromLogFont
 	If ($OutputEncoding -Is [System.Text.UTF8Encoding])
 	{
 		$Windows = $Windows.Replace("(R)", [System.Char] 0x00AE)

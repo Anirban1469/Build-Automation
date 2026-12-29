@@ -5,6 +5,20 @@ Set-StrictMode		-Version	Latest
 
 Function Install-OperatingSystemPackage
 {
+	<#
+	.Description
+	Installs a package for the operating system using a package manager, if present.
+
+	.Example
+	# Installs Microsoft Visual Studio Code (Code-OSS).
+	$Installed	=	Install-OperatingSystemPackage	-Event			"Information"													`
+													-Name			"Microsoft Visual Studio Code"									`
+													-PackageName	"code"															`
+													-ScriptName		"Setup"
+
+	.Synopsis
+	Installs a package for the operating system.
+	#>
 	Param
 	(
 		[Parameter(Mandatory = $True)]

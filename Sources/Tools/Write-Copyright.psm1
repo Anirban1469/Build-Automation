@@ -6,6 +6,20 @@ Set-StrictMode		-Version	Latest
 
 Function Write-Copyright
 {
+	<#
+	.Description
+	Writes copyright information to the standard output, including copyright duration.
+
+	.Example
+	# Write copyright information to the standard output.
+	Write-Copyright	-Author		"Anirban Sarkar"																					`
+					-Date		$([System.DateTime]::FromOADate(46023))																`
+					-ScriptName	"Setup"																								`
+					-Term		$([System.DateTime]::Now - [System.DateTime]::FromOADate(46023))
+
+	.Synopsis
+	Writes copyright information to the standard output.
+	#>
 	Param
 	(
 		[Parameter(Mandatory = $True)]

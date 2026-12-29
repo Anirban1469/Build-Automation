@@ -5,6 +5,17 @@ Import-Module				-Name	"$($ModulePath)/Get-ScriptIdentifier.psm1"
 
 Function IsNumber
 {
+	<#
+	.Description
+	Checks whether a given piece of text is a number. Empty strings are allowed.
+
+	.Example
+	# Write copyright information to the standard output.
+	$IsNumber	=	IsNumber	-Text	"1994"
+
+	.Synopsis
+	Checks whether a given piece of text is a number.
+	#>
 	Param
 	(
 		[AllowEmptyString()]
@@ -30,6 +41,20 @@ Function IsNumber
 
 Function Write-Event
 {
+	<#
+	.Description
+	Writes event details to the standard output, including the script identifier, as colored output.
+
+	.Example
+	# Write copyright information to the standard output.
+	Write-Event	-Event		"Information"																							`
+				-Identify																											`
+				-ScriptName	"Setup"																									`
+				-Text		@("§Project§ will be setup using §Toolchain§.")
+
+	.Synopsis
+	Writes event details to the standard output.
+	#>
 	Param
 	(
 		# ScriptName length ranges from a minimum of 1 character to the standard value of maximum UNIX path length, PATH_MAX.

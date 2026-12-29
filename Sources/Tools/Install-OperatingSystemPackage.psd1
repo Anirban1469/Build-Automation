@@ -8,7 +8,7 @@
 	DotNetFrameworkVersion	=	"4.0"
 	FileList				=	@("Install-OperatingSystemPackage.psm1")
 	FunctionsToExport		=	@("Install-OperatingSystemPackage")
-	GUID					=	[System.Guid]::ParseExact("", "D")
+	GUID					=	[System.Guid]::ParseExact("BAD20266-D88F-4506-AAB3-203B99812A39", "D")
 	ModuleVersion			=	"1.0"
 	PowerShellVersion		=	"2.0"
 	PrivateData				=
@@ -18,7 +18,7 @@
 			IconUri						=	[System.String]::Empty
 			LicenseUri					=	[System.String]::Empty
 			ProjectUri					=	[System.String]::Empty
-			PublishedDate				=	"2026-12-26"
+			PublishedDate				=	"2026-12-28"
 			RequireLicenseAcceptance	=	$True
 		}
 	}

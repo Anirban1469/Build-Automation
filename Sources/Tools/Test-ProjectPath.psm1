@@ -5,6 +5,22 @@ Set-StrictMode		-Version		Latest
 
 Function Test-ProjectPath
 {
+	<#
+	.Description
+	Tests whether a path to a file or directory in a project is valid, and prompts the user until a valid path is specified.
+
+	.Example
+	# Test whether a path to a project file is valid.
+	Test-ProjectPath	-ErrorMessage	"Project path does not exist."																`
+						-InputPrompt	"Type in the project path:"																	`
+						-Path			$([ref]$ProjectPath)																		`
+						-PathExists		$True																						`
+						-PathType		$([Microsoft.PowerShell.Commands.TestPathType]::Leaf)										`
+						-ScriptName		"Setup"
+
+	.Synopsis
+	Tests whether a path in a project is valid.
+	#>
 	Param
 	(
 		[Parameter(Mandatory = $True)]

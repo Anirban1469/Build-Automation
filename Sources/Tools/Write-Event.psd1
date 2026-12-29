@@ -8,7 +8,7 @@
 	DotNetFrameworkVersion	=	"4.0"
 	FileList				=	@("Write-Event.psm1")
 	FunctionsToExport		=	@("Write-Event")
-	GUID					=	[System.Guid]::ParseExact("", "D")
+	GUID					=	[System.Guid]::ParseExact("BAD2026A-ECEC-48C5-AB55-9474247B5748", "D")
 	ModuleVersion			=	"1.1"
 	PowerShellVersion		=	"2.0"
 	PrivateData				=
